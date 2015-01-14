@@ -75,7 +75,7 @@ There are three event types being emitted from Router; [`HttpStartStop`](https:/
 
 Example,
 
-    origin:"router__0" eventType:HttpStartStop httpStartStop:<startTimestamp:1421274886594855354 stopTimestamp:1421274886661255632 requestId:<low:15298233403959584479 high:18386437995318633290 > peerType:Client method:GET uri:"dora.10.244.0.34.xip.io/" remoteAddress:"10.73.1.51:33857" userAgent:"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.95 Safari/537.36" statusCode:200 contentLength:13 parentRequestId:<low:10540458753683207332 high:17324962342002123603 > applicationId:<low:17673659217304340197 high:13084779808225212317 > instanceId:"78682046c6394e9480e0748ff9dbd8455e7a65a39ca34ca896910dda139b8ba0" >
+    origin:"router__0" eventType:HttpStartStop httpStartStop:<startTimestamp:1421274886594855354 stopTimestamp:1421274886661255632 requestId:<low:15298233403959584479 high:18386437995318633290 > peerType:Client method:GET uri:"dora.10.244.0.34.xip.io/" remoteAddress:"10.10.10.10:33333" userAgent:"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.95 Safari/537.36" statusCode:200 contentLength:13 parentRequestId:<low:10540458753683207332 high:17324962342002123603 > applicationId:<low:17673659217304340197 high:13084779808225212317 > instanceId:"78682046c6394e9480e0748ff9dbd8455e7a65a39ca34ca896910dda139b8ba0" >
 
 
     origin:"router__0" eventType:HttpStartStop httpStartStop:<startTimestamp:1421274886594669993 stopTimestamp:1421274886662321229 requestId:<low:10540458753683207332 high:17324962342002123603 > peerType:Server method:GET uri:"dora.10.244.0.34.xip.io/" remoteAddress:"10.10.10.10:33333" userAgent:"Mozilla/5.0 (Macintosh;
