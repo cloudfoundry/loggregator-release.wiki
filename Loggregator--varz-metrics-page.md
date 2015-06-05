@@ -1,10 +1,10 @@
 # Loggregator /varz metrics links
 
-[Metron](https://github.com/cloudfoundry/loggregator/wiki/Metron-Metrics-List)
-
 [Doppler](https://github.com/cloudfoundry/loggregator/wiki/Doppler-metrics-list)
 
 [Traffic Controller](https://github.com/cloudfoundry/loggregator/wiki/TrafficController-Metrics-List)
+
+[Metron](https://github.com/cloudfoundry/loggregator/wiki/Metron-Metrics-List)
 
 [Syslog Drain Binder](https://github.com/cloudfoundry/loggregator/wiki/SyslogDrainBinder-Metrics-List)
 
