@@ -54,6 +54,6 @@ If you see values being populated in either of the endpoints then it means your 
 
 #### Issue 3 - ETCD is in a weird state
 We came across a situation where ETCD got into a weird state and its process needed to be restarted. 
-The issue is described on [socialcast](https://gopivotal-com.socialcast.com/messages/28595436-etcd_ctl-sometimes-leaves-orphaned-etcd-processes?mini=true). The tracker story is [here](https://www.pivotaltracker.com/n/projects/1488988/stories/110687048) and should be resolved.
+The tracker story is [here](https://www.pivotaltracker.com/n/projects/1488988/stories/110687048) and should be resolved.
 
 Basically `killall etcd`
