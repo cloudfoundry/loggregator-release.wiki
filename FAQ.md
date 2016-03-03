@@ -5,9 +5,10 @@ To enable operators to quickly diagnose Loggregator related issues.
 
 This FAQ will try and consolidate some helpful troubleshooting steps to acknowledge some common questions that Loggregator has received.
 
-## Loggregator Errors
+### Q: Why is the DEA Logging Agent run as root?
+DEA Logging Agent runs as root because it needs to read the stdout and stderr unix sockets created for the jailed container application by warden.
 
-### _can't forward message: loggregator client pool is empty_
+### Q: Why do I get this _can't forward message: loggregator client pool is empty_ error?
 
 This error message shows up in the [Metron](https://github.com/cloudfoundry/loggregator/tree/develop/src/metron) logs if it doesn't have any registered Dopplers in its client pool.
 
