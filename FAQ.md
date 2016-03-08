@@ -17,10 +17,10 @@ Of course, there may be a tendency for this list to diverge from actual properti
 
 | Code Config/Manifest Property Name | Description |
 |------------------|-------------|
-|`Syslog`| This is set to `vcap.metron_agent`. This is used to setup a gosteno logger syslog sink when starting up Metron.|
+|`Syslog`|This is set to `vcap.metron_agent`. This is used to setup a gosteno logger syslog sink when starting up Metron.|
 |`IncomingUDPPort`/<br>`metron_agent.dropsonde_incoming_port`|Defaults to 3457. This is the port on which metron listens to locally for incoming dropsonde messages via UDP.|
-|`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`| Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
-|`EtcdQueryIntervalMilliseconds`| **This is not used.** This needs to be removed soon.|
+|`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`|Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
+|`EtcdQueryIntervalMilliseconds`|**This is not used.** This needs to be removed soon.|
 |`SharedSecret`/`metron_endpoint.shared_secret`|This secret is shared with Doppler. It is used to prefix/sign each UDP message bytes. So when Doppler gets a message on its UDP listener it uses this shared secret to verify that the message bytes haven't been tampered with. |
 |`MetricBatchIntervalMilliseconds`|Defaults to 5000. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics and flushed out.|
 |`RuntimeStatsIntervalMilliseconds`|Defaults to 15000. **This doesn't have a corresponding spec property.** This is the interval on which the `memoryStats` metrics are emitted.|
@@ -34,7 +34,7 @@ Here is some more detailed info on some of the traffic controller properties and
 
 | Code Config/Manifest Property Name | Description |
 |------------------|-------------|
-|`EtcdUrls`/<br>`loggregator.etcd.machines`| The ETCD urls that Doppler advertises itself to|
+|`EtcdUrls`/<br>`loggregator.etcd.machines`| The ETCD urls that Doppler advertises itself to.|
 |`EtcdMaxConcurrentRequests`/<br>`loggregator.etcd.maxconcurrentrequests`| Sets the max workers for the work pool when setting up the `etcdStoreAdapter`|
 |`Syslog`|Set to `vcap.trafficcontroller` [here](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/loggregator_trafficcontroller/templates/loggregator_trafficcontroller.json.erb). This is used to setup a gosteno logger syslog sink when starting up TC. This has nothing to do with Doppler's syslog sink.|
 |`ApiHost`/`cc.srv_api_uri`|TC uses this to verify if an app has log access permissions|
