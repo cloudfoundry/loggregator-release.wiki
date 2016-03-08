@@ -6,13 +6,31 @@ To enable operators to quickly diagnose Loggregator related issues.
 This FAQ will try and consolidate some helpful troubleshooting steps to acknowledge some common questions that Loggregator has received.
 
 ## Questions
+- [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
 - [What do the Traffic Controller properties mean?](#q-what-do-the-traffic-controller-properties-meanc)
 - [Why is the DEA Logging Agent run as root?](#q-why-is-the-dea-logging-agent-run-as-root)
 - [Why do I get this _can't forward message: loggregator client pool is empty_ error?](#q-why-do-i-get-this-cant-forward-message-loggregator-client-pool-is-empty-error)
 
+### Q: What do the Metron properties mean?
+Here is some more detailed info on some of the Metron properties and what they mean and do within the code.
+Of course, there may be a tendency for this list to diverge from actual properties.
+
+| Code Config/Manifest Property Name | Description |
+|------------------|-------------|
+|`Syslog`| This is set to `vcap.metron_agent`. This is used to setup a gosteno logger syslog sink when starting up Metron.|
+|`IncomingUDPPort`/<br>`metron_agent.dropsonde_incoming_port`|Defaults to 3457. This is the port on which metron listens to locally for incoming dropsonde messages via UDP.|
+|`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`| Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
+|`EtcdQueryIntervalMilliseconds`| **This is not used.** This needs to be removed soon.|
+|`SharedSecret`/`metron_endpoint.shared_secret`|This secret is shared with Doppler. It is used to prefix/sign each UDP message bytes. So when Doppler gets a message on its UDP listener it uses this shared secret to verify that the message bytes haven't been tampered with. |
+|`MetricBatchIntervalMilliseconds`|Defaults to 5000. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics and flushed out.|
+|`RuntimeStatsIntervalMilliseconds`|Defaults to 15000. **This doesn't have a corresponding spec property.** This is the interval on which the `memoryStats` metrics are emitted.|
+|`TCPBatchSizeBytes`/<br>`metron_agent.tcp.batching_buffer_bytes`|Defaults to 10240 bytes. The number of bytes which can be buffered prior to TCP writes (applies to TLS over TCP). Metron will error out if this is less than 1024 bytes.|
+|`TCPBatchIntervalMilliseconds`/<br>`...batching_buffer_flush_interval_milliseconds`|Defaults to 100. The maximum time that a message can stay in the batching buffer before being flushed.|
+|`PreferredProtocol`/<br>`metron_agent.preferred_protocol`|As of the latest implementation, this is more of a required protocol. That is if this set to `tls` and there aren't any Dopplers with TLS listeners, Metron will panic with a message of `No available Dopplers`.|
+
 ### Q: What do the Traffic Controller properties mean?
 
-Here is some more detailed info on some of the traffic controller properties and what they mean and do within the code.
+Here is some more detailed info on some of the traffic controller properties and what they mean and do within the code. Of course, there may be a tendency for this list to diverge from actual properties.
 
 | Code Config/Manifest Property Name | Description |
 |------------------|-------------|
