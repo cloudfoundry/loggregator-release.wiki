@@ -7,7 +7,7 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 
 ## Questions
 - [TODO: How do I disable UAA for Traffic Controller?]()
-- [TODO: How can I profile Loggregator components?]()
+- [TODO: How can I debug my Loggregator components?]()
 - [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
 - [What do the Traffic Controller properties mean?](#q-what-do-the-traffic-controller-properties-meanc)
 - [Why is the DEA Logging Agent run as root?](#q-why-is-the-dea-logging-agent-run-as-root)
