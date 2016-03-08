@@ -22,7 +22,7 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`|Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
 |`EtcdQueryIntervalMilliseconds`|**This is not used.** This needs to be removed soon.|
 |`SharedSecret`/`metron_endpoint.shared_secret`|This secret is shared with Doppler. It is used to prefix/sign each UDP message bytes. So when Doppler gets a message on its UDP listener it uses this shared secret to verify that the message bytes haven't been tampered with. |
-|`MetricBatchIntervalMilliseconds`|Defaults to 5000. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics and flushed out.|
+|`MetricBatchIntervalMilliseconds`|Defaults to 5000. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics are sent.|
 |`RuntimeStatsIntervalMilliseconds`|Defaults to 15000. **This doesn't have a corresponding spec property.** This is the interval on which the `memoryStats` metrics are emitted.|
 |`TCPBatchSizeBytes`/<br>`metron_agent.tcp.batching_buffer_bytes`|Defaults to 10240 bytes. The number of bytes which can be buffered prior to TCP writes (applies to TLS over TCP). Metron will error out if this is less than 1024 bytes.|
 |`TCPBatchIntervalMilliseconds`/<br>`...batching_buffer_flush_interval_milliseconds`|Defaults to 100. The maximum time that a message can stay in the batching buffer before being flushed.|
