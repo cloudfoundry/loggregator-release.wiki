@@ -8,10 +8,41 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 ## Questions
 - [TODO: How do I disable UAA for Traffic Controller?]()
 - [TODO: How can I debug my Loggregator components?]()
+- [TODO: What do the Doppler properties mean?]()
 - [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
 - [What do the Traffic Controller properties mean?](#q-what-do-the-traffic-controller-properties-meanc)
 - [Why is the DEA Logging Agent run as root?](#q-why-is-the-dea-logging-agent-run-as-root)
 - [Why do I get this _can't forward message: loggregator client pool is empty_ error?](#q-why-do-i-get-this-cant-forward-message-loggregator-client-pool-is-empty-error)
+
+### Q: What do the Doppler properties mean?
+Here is some more detailed info on some of the Doppler properties and what they mean and do within the code.
+Of course, there may be a tendency for this list to diverge from actual properties.
+
+| Code Config/Manifest Property Name | Description |
+|------------------|-------------|
+|`BlackListIps`||
+|`ContainerMetricTTLSeconds`||
+|`IncomingUDPPort`||
+|`IncomingTCPPort`||
+|`EnableTLSTransport`||
+|`TLSListenerConfig`||
+||
+|`LogFilePath`||
+|`MaxRetainedLogMessages`||
+|`MessageDrainBufferSize`||
+|`MetricBatchIntervalMilliseconds`||
+|`MetronAddress`||
+|`MonitorIntervalSeconds`||
+|`OutgoingPort`||
+|`SharedSecret`||
+||
+|`SinkDialTimeoutSeconds`||
+|`SinkIOTimeoutSeconds`||
+|`SinkInactivityTimeoutSeconds`||
+|`SinkSkipCertVerify`||
+|`Syslog`||
+|`UnmarshallerCount`||
+|`WebsocketWriteTimeoutSeconds`||
 
 ### Q: What do the Metron properties mean?
 Here is some more detailed info on some of the Metron properties and what they mean and do within the code.
