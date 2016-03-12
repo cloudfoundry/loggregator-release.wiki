@@ -29,9 +29,9 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`TLSListenerConfig`| Requires the TLS port, Doppler cert and key, and Loggregator CA Cert.|
 |`MaxRetainedLogMessages`/<br>`doppler.maxRetainedLogMessages`|Defaults to 100. This is the buffer size for the Dump Sinks. Dump Sinks are created for every app because it contains the most n `recentLogs` of the app. If you want more logs for `cf logs app_name --recent` then configure this property.|
 |`MessageDrainBufferSize`/<br>`doppler.message_drain_buffer_size`| Defaults to 100. Size of the internal buffer used by doppler to store messages. If the buffer gets full doppler will drop the messages. This is used by the websocket and syslog sinks.|
-|`MetricBatchIntervalMilliseconds`||
-|`MetronAddress`||
-|`MonitorIntervalSeconds`||
+|`MetricBatchIntervalMilliseconds`| Defaults to 5000ms or 5s. **This doesn't have a corresponding spec property**. This is the interval for how often Doppler will emit batched metrics.|
+|`MetronAddress`| Defaults to `127.0.0.1:3457`. Doppler also needs to send metrics/logs about itself to Metron.|
+|`MonitorIntervalSeconds`|Defaults to 60 seconds. **This property is not in the [template spec](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/doppler/templates/doppler.json.erb)**. This is used for the uptime monitor to send Doppler's uptime via dropsonde as a metric.|
 |`OutgoingPort`||
 |`SharedSecret`||
 ||
@@ -54,10 +54,10 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`|Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
 |`EtcdQueryIntervalMilliseconds`|**This is not used.** This needs to be removed soon.|
 |`SharedSecret`/`metron_endpoint.shared_secret`|This secret is shared with Doppler. It is used to prefix/sign each UDP message bytes. So when Doppler gets a message on its UDP listener it uses this shared secret to verify that the message bytes haven't been tampered with. |
-|`MetricBatchIntervalMilliseconds`|Defaults to 5000. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics are sent.|
-|`RuntimeStatsIntervalMilliseconds`|Defaults to 15000. **This doesn't have a corresponding spec property.** This is the interval on which the `memoryStats` metrics are emitted.|
+|`MetricBatchIntervalMilliseconds`|Defaults to 5000ms or 5s. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics are sent.|
+|`RuntimeStatsIntervalMilliseconds`|Defaults to 15000ms or 15s. **This doesn't have a corresponding spec property.** This is the interval on which the `memoryStats` metrics are emitted.|
 |`TCPBatchSizeBytes`/<br>`metron_agent.tcp.batching_buffer_bytes`|Defaults to 10240 bytes. The number of bytes which can be buffered prior to TCP writes (applies to TLS over TCP). Metron will error out if this is less than 1024 bytes.|
-|`TCPBatchIntervalMilliseconds`/<br>`...batching_buffer_flush_interval_milliseconds`|Defaults to 100. The maximum time that a message can stay in the batching buffer before being flushed.|
+|`TCPBatchIntervalMilliseconds`/<br>`...batching_buffer_flush_interval_milliseconds`|Defaults to 100. The maximum time that a message can stay in the batching buffer before being sent to Doppler.|
 |`PreferredProtocol`/<br>`metron_agent.preferred_protocol`|As of the latest implementation, this is more of a required protocol. That is if this set to `tls` and there aren't any Dopplers with TLS listeners, Metron will panic with a message of `No available Dopplers`.|
 
 ### Q: What do the Traffic Controller properties mean?
