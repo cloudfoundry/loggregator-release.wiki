@@ -32,16 +32,15 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`MetricBatchIntervalMilliseconds`| Defaults to 5000ms or 5s. **This doesn't have a corresponding spec property**. This is the interval for how often Doppler will emit batched metrics.|
 |`MetronAddress`| Defaults to `127.0.0.1:3457`. Doppler also needs to send metrics/logs about itself to Metron.|
 |`MonitorIntervalSeconds`|Defaults to 60 seconds. **This property is not in the [template spec](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/doppler/templates/doppler.json.erb)**. This is used for the uptime monitor to send Doppler's uptime via dropsonde as a metric.|
-|`OutgoingPort`||
-|`SharedSecret`||
-||
-|`SinkDialTimeoutSeconds`||
-|`SinkIOTimeoutSeconds`||
-|`SinkInactivityTimeoutSeconds`||
-|`SinkSkipCertVerify`||
-|`Syslog`||
-|`UnmarshallerCount`||
-|`WebsocketWriteTimeoutSeconds`||
+|`OutgoingPort`/<br>`doppler.outgoing_port`| Defaults to 8081. This is the port Doppler listens on for requests from Traffic Controller.|
+|`SharedSecret`/<br>`doppler_endpoint.shared_secret`|This secret is shared with metron. It is used to verify cryptographically signed dropsonde messages.|
+|`SinkDialTimeoutSeconds`<br>/`doppler.sink_dial_timeout_seconds`|Defaults to 1s. Dial timeout for syslog sinks.|
+|`SinkIOTimeoutSeconds`<br>/`doppler.sink_io_timeout_seconds`|Defaults to 0s. Write timeout for syslog sinks. This will only be set if greater than zero. See [here](https://github.com/cloudfoundry/loggregator/blob/develop/src/doppler/sinks/syslogwriter/syslog_writer.go#L78)|
+|`SinkInactivityTimeoutSeconds`<br>/`doppler.sink_inactivity_timeout_seconds`|Defaults to 3600s. Interval before removing a sink due to inactivity. This is used by Dump Sinks and ContainerMetrics Sinks.|
+|`SinkSkipCertVerify`<br>/`doppler.syslog_skip_cert_verify`| Defaults to true. When connecting over TLS, don't verify certificates for syslog sink.|
+|`Syslog`|Defaults to `vcap.doppler`. This is used to setup a gosteno logger syslog sink when starting up Doppler. Has nothing to do with Doppler's Syslog Sinks for apps.|
+|`UnmarshallerCount`<br>/`doppler.unmarshaller_count`| Defaults to 5. Number of parallel dropsonde unmarshallers to run within Doppler|
+|`WebsocketWriteTimeoutSeconds`<br>/`doppler.websocket_write_timeout_seconds`|Defaults to 60s. This sets the write deadline for websocket sinks when streaming logs or firehose. See [here](https://github.com/cloudfoundry/loggregator/blob/develop/src/doppler/sinks/websocket/websocket_sink.go#L94)|
 
 ### Q: What do the Metron properties mean?
 Here is some more detailed info on some of the Metron properties and what they mean and do within the code.
@@ -49,7 +48,7 @@ Of course, there may be a tendency for this list to diverge from actual properti
 
 | Code Config/Manifest Property Name | Description |
 |------------------|-------------|
-|`Syslog`|This is set to `vcap.metron_agent`. This is used to setup a gosteno logger syslog sink when starting up Metron.|
+|`Syslog`|Defaults to `vcap.metron_agent`. This is used to setup a gosteno logger syslog sink when starting up Metron.|
 |`IncomingUDPPort`/<br>`metron_agent.dropsonde_incoming_port`|Defaults to 3457. This is the port on which metron listens to locally for incoming dropsonde messages via UDP.|
 |`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`|Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
 |`EtcdQueryIntervalMilliseconds`|**This is not used.** This needs to be removed soon.|
