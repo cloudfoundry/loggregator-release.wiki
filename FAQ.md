@@ -23,6 +23,8 @@ Setting this property will make the `logAccessAuthorizer` and the `adminAuthoriz
 
 This feature was originally created so that Loggregator could be used in [Lattice](http://lattice.cf/).
 
+[Back to Top](#questions)
+
 ### Q: What do the Doppler properties mean?
 Here is some more detailed info on some of the Doppler properties and what they mean and do within the code.
 Of course, there may be a tendency for this list to diverge from actual properties.
