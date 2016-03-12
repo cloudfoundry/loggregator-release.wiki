@@ -25,9 +25,9 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`LegacyIncomingMessagesPort`/<br>`doppler.incoming_port`|Defaults to 3456. **This is legacy. It is no longer used in code and will be removed from the template spec.**|
 |`IncomingUDPPort`/<br>`doppler.dropsonde_incoming_port`|Defaults to 3457. This is the port Doppler listens on for messages from Metron via UDP. Metrics like `dropsondeListener.{receivedByteCount|receivedMessageCount} will be incremented.|
 |`IncomingTCPPort`/<br>`doppler.incoming_tcp_port`|Defaults to 3458. Metrics like `tcpListener.{receivedByteCount|receivedMessageCount|receiveErrorCount} will be updated. Do not confuse this with TLS. TLS has a separate port to listen on.|
-|`EnableTLSTransport`|Defaults to `false`. This makes Doppler listen over TLS. If this property is `true` then the `TLSListenerConfig` property must be configured as well.|
+|`EnableTLSTransport`/<br>`doppler.tls.enable`|Defaults to `false`. This makes Doppler listen over TLS. If this property is `true` then the `TLSListenerConfig` property must be configured as well.|
 |`TLSListenerConfig`| Requires the TLS port, Doppler cert and key, and Loggregator CA Cert.|
-|`MaxRetainedLogMessages`|Defaults to 100. This is the buffer size for the Dump Sinks. Dump Sinks are created for every app because it contains the most n `recentLogs` of the app. If you want more logs for `cf logs app_name --recent` then configure this property.|
+|`MaxRetainedLogMessages`/<br>`doppler.maxRetainedLogMessages`|Defaults to 100. This is the buffer size for the Dump Sinks. Dump Sinks are created for every app because it contains the most n `recentLogs` of the app. If you want more logs for `cf logs app_name --recent` then configure this property.|
 |`MessageDrainBufferSize`/<br>`doppler.message_drain_buffer_size`| Defaults to 100. Size of the internal buffer used by doppler to store messages. If the buffer gets full doppler will drop the messages. This is used by the websocket and syslog sinks.|
 |`MetricBatchIntervalMilliseconds`||
 |`MetronAddress`||
