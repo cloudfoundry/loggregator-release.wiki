@@ -28,11 +28,14 @@ Topics to expand:**
   - `lsof -n trafficco`
   ...
 - Pprof
+  - Add SHA or release version from when this feature will be provided
   - `curl http://<IP>:{6060|6061}/debug/pprof/`
   - `go tool pprof http://<IP>:{6060|6061}/debug/pprof/heap`
   - Memory Dump, Goroutine dump, CPU profile.
 - Goroutine dump
   - SIGUSR1 signal to process
+- `--debug` flag to the process
+  - Not efficient because it requires process restart
 
 [Back to Top](#questions)
 
