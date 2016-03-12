@@ -6,13 +6,35 @@ To enable operators to quickly diagnose Loggregator related issues.
 This FAQ will try and consolidate some helpful troubleshooting steps to acknowledge some common questions that Loggregator has received.
 
 ## Questions
+- [TODO: How can I debug my Loggregator components?](#q-how-can-i-debug-my-loggregator-components)
 - [How do I disable UAA for Traffic Controller?](#q-how-do-i-disable-uaa-for-the-traffic-controller)
-- [TODO: How can I debug my Loggregator components?]()
 - [What do the Doppler properties mean?](#q-what-do-the-doppler-properties-mean)
 - [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
 - [What do the Traffic Controller properties mean?](#q-what-do-the-traffic-controller-properties-meanc)
 - [Why is the DEA Logging Agent run as root?](#q-why-is-the-dea-logging-agent-run-as-root)
 - [Why do I get this _can't forward message: loggregator client pool is empty_ error?](#q-why-do-i-get-this-cant-forward-message-loggregator-client-pool-is-empty-error)
+
+### Q: How can I debug my Loggregator components?
+Loggregator is a complex subcomponent of Cloud Foundry with many components on its own. We'll try to describe how we can better help you troubleshoot Loggregator in case you are having problems seeing your logs.
+
+**Rough thoughts/ideas for further expansion.
+Topics to expand:**
+- Datadog 
+  - visualize metrics
+  - Datadog Firehose Nozzle
+  - Datadog Config OSS
+- Number of connections opened by component
+  - `lsof -n doppler`
+  - `lsof -n trafficco`
+  ...
+- Pprof
+  - `curl http://<IP>:{6060|6061}/debug/pprof/`
+  - `go tool pprof http://<IP>:{6060|6061}/debug/pprof/heap`
+  - Memory Dump, Goroutine dump, CPU profile.
+- Goroutine dump
+  - SIGUSR1 signal to process
+
+[Back to Top](#questions)
 
 ### Q: How do I disable UAA for the Traffic Controller?
 Traffic Controller has a property in its spec called `traffic_controller.disable_access_control`.
