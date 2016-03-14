@@ -24,8 +24,8 @@ Topics to expand:**
   - Datadog Firehose Nozzle
   - Datadog Config OSS
 - Number of connections opened by component
-  - `lsof -n doppler`
-  - `lsof -n trafficco`
+  - `lsof -c doppler`
+  - `lsof -c trafficco`
   ...
 - Pprof
   - Add SHA or release version from when this feature will be provided
