@@ -10,7 +10,7 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 - [How do I disable UAA for Traffic Controller?](#q-how-do-i-disable-uaa-for-the-traffic-controller)
 - [What do the Doppler properties mean?](#q-what-do-the-doppler-properties-mean)
 - [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
-- [What do the Traffic Controller properties mean?](#q-what-do-the-traffic-controller-properties-meanc)
+- [What do the Traffic Controller properties mean?](#q-what-do-the-traffic-controller-properties-mean)
 - [Why is the DEA Logging Agent run as root?](#q-why-is-the-dea-logging-agent-run-as-root)
 - [Why do I get this _can't forward message: loggregator client pool is empty_ error?](#q-why-do-i-get-this-cant-forward-message-loggregator-client-pool-is-empty-error)
 
