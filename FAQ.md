@@ -6,6 +6,7 @@ To enable operators to quickly diagnose Loggregator related issues.
 This FAQ will try and consolidate some helpful troubleshooting steps to acknowledge some common questions that Loggregator has received.
 
 ## Questions
+- [TODO: How do I enable syslog forwarding for a job?](#q-how-do-i-enable-syslog-forwarding-for-a-job)
 - [TODO: How can I debug my Loggregator components?](#q-how-can-i-debug-my-loggregator-components)
 - [How do I disable UAA for Traffic Controller?](#q-how-do-i-disable-uaa-for-the-traffic-controller)
 - [What do the Doppler properties mean?](#q-what-do-the-doppler-properties-mean)
