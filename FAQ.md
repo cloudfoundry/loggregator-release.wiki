@@ -64,6 +64,8 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`IncomingTCPPort`/<br>`doppler.incoming_tcp_port`|Defaults to 3458. Metrics like `tcpListener.{receivedByteCount|receivedMessageCount|receiveErrorCount} will be updated. Do not confuse this with TLS. TLS has a separate port to listen on.|
 |`EnableTLSTransport`/<br>`doppler.tls.enable`|Defaults to `false`. This makes Doppler listen over TLS. If this property is `true` then the `TLSListenerConfig` property must be configured as well.|
 |`TLSListenerConfig`| Requires the TLS port, Doppler cert and key, and Loggregator CA Cert.|
+|`EtcdRequireTLS`/<br>`etcd.require_ssl`| Require TLS for communicating with etcd.|
+|`EtcdTLSClientConfig`| Cert, key and CA files for communicating with etcd over TLS.|
 |`MaxRetainedLogMessages`/<br>`doppler.maxRetainedLogMessages`|Defaults to 100. This is the buffer size for the Dump Sinks. Dump Sinks are created for every app because it contains the most n `recentLogs` of the app. If you want more logs for `cf logs app_name --recent` then configure this property.|
 |`MessageDrainBufferSize`/<br>`doppler.message_drain_buffer_size`| Defaults to 100. Size of the internal buffer used by doppler to store messages. If the buffer gets full doppler will drop the messages. This is used by the websocket and syslog sinks.|
 |`MetricBatchIntervalMilliseconds`| Defaults to 5000ms or 5s. **This doesn't have a corresponding spec property**. This is the interval for how often Doppler will emit batched metrics.|
