@@ -93,6 +93,8 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`IncomingUDPPort`/<br>`metron_agent.dropsonde_incoming_port`|Defaults to 3457. This is the port on which metron listens to locally for incoming dropsonde messages via UDP.|
 |`LoggregatorDropsondePort`/<br>`loggregator.dropsonde_incoming_port`|Defaults to 3457. This is a duplicate of `IncomingUDPPort`. **This seems to be a legacy property.** Its usage should be switched to `IncomingUDPPort`.|
 |`EtcdQueryIntervalMilliseconds`|**This is not used.** This needs to be removed soon.|
+|`EtcdRequireTLS`/<br>`loggregator.etcd.require_ssl`| Require TLS for communicating with etcd.|
+|`EtcdTLSClientConfig`| Cert, key and CA files for communicating with etcd over TLS.|
 |`SharedSecret`/`metron_endpoint.shared_secret`|This secret is shared with Doppler. It is used to prefix/sign each UDP message bytes. So when Doppler gets a message on its UDP listener it uses this shared secret to verify that the message bytes haven't been tampered with. |
 |`MetricBatchIntervalMilliseconds`|Defaults to 5000ms or 5s. **This doesn't have a corresponding spec property.** This is the interval on which aggregated metrics are sent.|
 |`RuntimeStatsIntervalMilliseconds`|Defaults to 15000ms or 15s. **This doesn't have a corresponding spec property.** This is the interval on which the `memoryStats` metrics are emitted.|
