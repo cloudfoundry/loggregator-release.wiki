@@ -64,7 +64,7 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`IncomingTCPPort`/<br>`doppler.incoming_tcp_port`|Defaults to 3458. Metrics like `tcpListener.{receivedByteCount|receivedMessageCount|receiveErrorCount} will be updated. Do not confuse this with TLS. TLS has a separate port to listen on.|
 |`EnableTLSTransport`/<br>`doppler.tls.enable`|Defaults to `false`. This makes Doppler listen over TLS. If this property is `true` then the `TLSListenerConfig` property must be configured as well.|
 |`TLSListenerConfig`| Requires the TLS port, Doppler cert and key, and Loggregator CA Cert.|
-|`EtcdRequireTLS`/<br>`etcd.require_ssl`| Require TLS for communicating with etcd.|
+|`EtcdRequireTLS`/<br>`loggregator.etcd.require_ssl`| Require TLS for communicating with etcd.|
 |`EtcdTLSClientConfig`| Cert, key and CA files for communicating with etcd over TLS.|
 |`MaxRetainedLogMessages`/<br>`doppler.maxRetainedLogMessages`|Defaults to 100. This is the buffer size for the Dump Sinks. Dump Sinks are created for every app because it contains the most n `recentLogs` of the app. If you want more logs for `cf logs app_name --recent` then configure this property.|
 |`MessageDrainBufferSize`/<br>`doppler.message_drain_buffer_size`| Defaults to 100. Size of the internal buffer used by doppler to store messages. If the buffer gets full doppler will drop the messages. This is used by the websocket and syslog sinks.|
@@ -110,6 +110,8 @@ Here is some more detailed info on some of the traffic controller properties and
 |------------------|-------------|
 |`EtcdUrls`/<br>`loggregator.etcd.machines`| The ETCD urls that Doppler advertises itself to.|
 |`EtcdMaxConcurrentRequests`/<br>`loggregator.etcd.maxconcurrentrequests`| Sets the max workers for the work pool when setting up the `etcdStoreAdapter`|
+|`EtcdRequireTLS`/<br>`loggregator.etcd.require_ssl`| Require TLS for communicating with etcd.|
+|`EtcdTLSClientConfig`| Cert, key and CA files for communicating with etcd over TLS.|
 |`Syslog`|Set to `vcap.trafficcontroller` [here](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/loggregator_trafficcontroller/templates/loggregator_trafficcontroller.json.erb). This is used to setup a gosteno logger syslog sink when starting up TC. This has nothing to do with Doppler's syslog sink.|
 |`ApiHost`/`cc.srv_api_uri`|TC uses this to verify if an app has log access permissions|
 |`DopplerPort`/`loggregator.doppler_port`|Defaults to 8081. TC uses this as part of the `dopplerservice.LegacyFinder` to build the doppler url by appending to the doppler IP retrieved from the legacy etcd key `healthstatus/doppler...`. These urls are used to create a websocket connection to dopplers. **This is a legacy property.**|
