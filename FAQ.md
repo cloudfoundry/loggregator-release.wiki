@@ -8,6 +8,7 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 ## Questions
 - [TODO: How do I enable syslog forwarding for a job?](#q-how-do-i-enable-syslog-forwarding-for-a-job)
 - [TODO: How can I debug my Loggregator components?](#q-how-can-i-debug-my-loggregator-components)
+- [How to get etcd data when it is in TLS mode?](#q-how-do-i-get-etcd-data-when-it-is-in-tls-mode)
 - [How do I disable UAA for Traffic Controller?](#q-how-do-i-disable-uaa-for-the-traffic-controller)
 - [What do the Doppler properties mean?](#q-what-do-the-doppler-properties-mean)
 - [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
@@ -37,6 +38,48 @@ Topics to expand:**
   - SIGUSR1 signal to process
 - `--debug` flag to the process
   - Not efficient because it requires process restart
+
+[Back to Top](#questions)
+
+### Q: How do I get etcd data when it is in TLS mode?
+
+If your CF environment has etcd deployed in TLS mode, you will no longer be able to simply `curl` the data out.
+Here are a few steps in order to get the data out to help troubleshoot.
+
+1. `bosh ssh etcd_z1/0`
+1. `cd /var/vcap/packages/etcd/`
+1. In order to get the list of available keys,
+
+  ```bash
+  ./etcdctl \
+  --cert-file /var/vcap/jobs/etcd/config/certs/client.crt \
+  --key-file /var/vcap/jobs/etcd/config/certs/client.key \
+  --ca-file /var/vcap/jobs/etcd/config/certs/server-ca.crt \
+  -C https://etcd-z1-0.cf-etcd.service.cf.internal:4001 \
+  ls doppler/meta --recursive
+  ```
+
+  You should see output similar to the output below
+  ```
+/doppler/meta/z1
+/doppler/meta/z1/doppler_z1
+/doppler/meta/z1/doppler_z1/e27e8ab6-e29c-446d-a0dd-c692c7d16dd1
+/doppler/meta/z1/doppler_z1/63af35d8-d233-422f-a389-e893f4d5b7ee
+/doppler/meta/z1/doppler_z1/3a45b944-24dc-4563-bbae-fc53d5bacc43
+/doppler/meta/z1/doppler_z1/51737ccd-5e14-4439-8dd1-c0e3ce2aca56
+  ```
+1. Get the value of a key,
+
+  ```
+  ./etcdctl \ 
+  --cert-file /var/vcap/jobs/etcd/config/certs/client.crt \ 
+  --key-file /var/vcap/jobs/etcd/config/certs/client.key \
+  --ca-file /var/vcap/jobs/etcd/config/certs/server-ca.crt \
+  -C https://etcd-z1-0.cf-etcd.service.cf.internal:4001 \
+  get /doppler/meta/z1/doppler_z1/e27e8ab6-e29c-446d-a0dd-c692c7d16dd1
+  ```
+
+Note: The value `https://etcd-z1-0.cf-etcd.service.cf.internal:4001` can be found within the EtcdUrls property in the config files. For example, `/var/vcap/jobs/doppler/config/doppler.json`
 
 [Back to Top](#questions)
 
