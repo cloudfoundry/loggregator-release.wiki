@@ -8,7 +8,7 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 ## Questions
 - [TODO: How do I enable syslog forwarding for a job?](#q-how-do-i-enable-syslog-forwarding-for-a-job)
 - [TODO: How can I debug my Loggregator components?](#q-how-can-i-debug-my-loggregator-components)
-- [How to get etcd data when it is in TLS mode?](#q-how-do-i-get-etcd-data-when-it-is-in-tls-mode)
+- [How do I get etcd data when it is in TLS mode?](#q-how-do-i-get-etcd-data-when-it-is-in-tls-mode)
 - [How do I disable UAA for Traffic Controller?](#q-how-do-i-disable-uaa-for-the-traffic-controller)
 - [What do the Doppler properties mean?](#q-what-do-the-doppler-properties-mean)
 - [What do the Metron properties mean?](#q-what-do-the-metron-properties-mean)
