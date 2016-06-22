@@ -166,6 +166,7 @@ Here is some more detailed info on some of the traffic controller properties and
 |`SystemDomain`/`system_domain`|TC uses this to set a cookie domain with the structure of `doppler.<SystemDomain>` when a request is made to TC with path /set-cookie. **MORE DETAILS HERE. WHY IS THIS ENDPOINT USED?**|
 |`SkipCertVerify`/`ssl.skip_cert_verify`|Skips cert verification to the CC and the UAA.|   
 |`MonitorIntervalSeconds`|Defaults to 60 seconds. **This property is not in the [template spec](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/loggregator_trafficcontroller/templates/loggregator_trafficcontroller.json.erb)**. This is used for the uptime monitor to send TC's uptime via dropsonde as a metric.|
+|`Zone`/`traffic_contoller.zone`|DEPRECATED. We removed this from our spec because it isn't being used in the traffic controller job.|   
 
 [Back to Top](#questions)
 
