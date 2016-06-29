@@ -38,6 +38,9 @@ Topics to expand:**
   - SIGUSR1 signal to process
 - `--debug` flag to the process
   - Not efficient because it requires process restart
+- Calls to CC and UAA are timing out
+  - Check the access log in GoRouter to see if the request to CC and UAA are making it through.
+    If you don't see it, it could be an IaaS issue. Provide AWS example. Soln: Switch from NAT gateway to NAT instance in AWS.
 
 [Back to Top](#questions)
 
