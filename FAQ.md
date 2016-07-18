@@ -92,7 +92,7 @@ Note: The value `https://etcd-z1-0.cf-etcd.service.cf.internal:4001` can be foun
 ### Q: How do I disable UAA for the Traffic Controller?
 Traffic Controller has a property in its spec called `traffic_controller.disable_access_control`.
 
-By default this is `false`. This is not a config property but rather a flag passed in to the traffic controller. See [here](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/loggregator_trafficcontroller/templates/loggregator_trafficcontroller_ctl.erb#L24). 
+By default this is `false`. This is not a config property but rather a flag passed in to the traffic controller. See [here](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/loggregator_trafficcontroller/templates/loggregator_trafficcontroller_ctl.erb#L36). 
 
 Setting this property will make the `logAccessAuthorizer` and the `adminAuthorizer` always allow access to the app logs and firehose.
 
