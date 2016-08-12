@@ -47,6 +47,12 @@ Topics to expand:**
 
 [Back to Top](#questions)
 
+### Q: What happens if the etcd cluster goes down?
+
+Metron uses etcd for service discovery to find the Doppler cluster. If metron is unable to read from etcd OR if the Dopplers are not able to properly advertise themselves via etcd, then metron will panic.
+
+Once the etcd cluster is restarted and restored, the dopplers and metrons will need to be restarted as well to ensure they are properly communicating with the etcd cluster.
+
 ### Q: How do I get etcd data when it is in TLS mode?
 
 If your CF environment has etcd deployed in TLS mode, you will no longer be able to simply `curl` the data out.
