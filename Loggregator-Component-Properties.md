@@ -14,7 +14,7 @@ Of course, there may be a tendency for this list to diverge from actual properti
 |`EtcdRequireTLS`/<br>`loggregator.etcd.require_ssl`| Require TLS for communicating with etcd.|
 |`EtcdTLSClientConfig`| Cert, key and CA files for communicating with etcd over TLS.|
 |`MaxRetainedLogMessages`/<br>`doppler.maxRetainedLogMessages`|Defaults to 100. This is the buffer size for the Dump Sinks. Dump Sinks are created for every app because it contains the most n `recentLogs` of the app. If you want more logs for `cf logs app_name --recent` then configure this property.|
-|`MessageDrainBufferSize`/<br>`doppler.message_drain_buffer_size`| Defaults to 100. Size of the internal buffer used by doppler to store messages. If the buffer gets full doppler will drop the messages. This is used by the websocket and syslog sinks.|
+|`MessageDrainBufferSize`/<br>`doppler.message_drain_buffer_size`| Defaults to 10000. Size of the internal buffer used by doppler to store messages. If the buffer gets full doppler will drop the messages. This is used by the websocket and syslog sinks.|
 |`MetricBatchIntervalMilliseconds`| Defaults to 5000ms or 5s. **This doesn't have a corresponding spec property**. This is the interval for how often Doppler will emit batched metrics.|
 |`MetronAddress`| Defaults to `127.0.0.1:3457`. Doppler also needs to send metrics/logs about itself to Metron.|
 |`MonitorIntervalSeconds`|Defaults to 60 seconds. **This property is not in the [template spec](https://github.com/cloudfoundry/loggregator/blob/develop/jobs/doppler/templates/doppler.json.erb)**. This is used for the uptime monitor to send Doppler's uptime via dropsonde as a metric.|
