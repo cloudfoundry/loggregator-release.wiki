@@ -8,6 +8,7 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 ## Questions
 - [TODO: How do I enable syslog forwarding for a job?](#q-how-do-i-enable-syslog-forwarding-for-a-job)
 - [TODO: How can I debug my Loggregator components?](#q-how-can-i-debug-my-loggregator-components)
+- [How can I check the health of my etcd cluster?](#q-how-can-i-check-the-health-of-my-etcd-cluster)
 - [How do I get etcd data when it is in TLS mode?](#q-how-do-i-get-etcd-data-when-it-is-in-tls-mode)
 - [How do I disable UAA for Traffic Controller?](#q-how-do-i-disable-uaa-for-the-traffic-controller)
 - [What do the Doppler properties mean?](https://github.com/cloudfoundry/loggregator/wiki/Loggregator-Component-Properties#q-what-do-the-doppler-properties-mean)
@@ -47,9 +48,19 @@ Topics to expand:**
 
 [Back to Top](#questions)
 
-### Q: What happens if the etcd cluster goes down?
+### Q: How can I check the health of my etcd cluster?
 
 Metron uses etcd for service discovery to find the Doppler cluster. If metron is unable to read from etcd OR if the Dopplers are not able to properly advertise themselves via etcd, then metron will panic.
+
+```bash
+# SSH onto one of the etcd machines in your CF deployment
+bosh ssh etcd_z1/0
+# Go to the etcd packages directory
+cd /var/vcap/packages/etcd/
+# Check the cluster health
+./etcdctl cluster-health
+```
+The fastest way to resolve this issue is by restarting each etcd node one at a time so that the cluster can achieve quorum.
 
 Once the etcd cluster is restarted and restored, the dopplers and metrons will need to be restarted as well to ensure they are properly communicating with the etcd cluster.
 
