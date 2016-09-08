@@ -64,6 +64,8 @@ The fastest way to resolve this issue is by restarting each etcd node one at a t
 
 Once the etcd cluster is restarted and restored, the dopplers and metrons will need to be restarted as well to ensure they are properly communicating with the etcd cluster.
 
+[Back to Top](#questions)
+
 ### Q: How do I get etcd data when it is in TLS mode?
 
 If your CF environment has etcd deployed in TLS mode, you will no longer be able to simply `curl` the data out.
