@@ -15,5 +15,5 @@ AWS - PWS
 c3.large
 
 ###Deployment
-Firehose Connection (`ouroboros`) -> 1 Metron -> 1 Doppler -> 1 TrafficController -> 2 Firehose Connections(`volley`)
+Firehose Connection (`ouroboros`) -> 1 Metron -> 1 Doppler -> 1 TrafficController -> 2 Firehose Connections (`volley`)
 
