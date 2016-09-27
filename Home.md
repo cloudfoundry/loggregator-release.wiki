@@ -27,8 +27,8 @@ Firehose Connection (`ouroboros`) -> 1 Metron -> 1 Doppler -> 1 TrafficControlle
 Similar test setup to Test 1 above. However, we added grpc connector logic between Dopplers and TrafficControllers. This is to test the overall throughput of gRPC with production load from PWS.
 
 ####Relevant Stories
-[Reduce network connections for a client reading application logs from Doppler](https://www.pivotaltracker.com/story/show/130292899)
-[Traffic controller finds and consumes new doppler endpoints](https://www.pivotaltracker.com/story/show/130295153)
+- [Reduce network connections for a client reading application logs from Doppler](https://www.pivotaltracker.com/story/show/130292899)
+- [Traffic controller finds and consumes new doppler endpoints](https://www.pivotaltracker.com/story/show/130295153)
 
 ####Environment
 - The test was run in AWS.
