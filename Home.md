@@ -40,5 +40,4 @@ Similar test setup to Test 1 above. However, we added grpc connector logic betwe
 - Number of Traffic Controllers: 1
 
 ####Results
-We found a bug where the gRPC path doesn't have a truncating buffer in Doppler. Hence, Doppler is having a hard time receiving and sending data.
-
+The maximum throughput of data between Doppler and TrafficController was **1.5 Million envelopes per 60 secs** as seen by our Datadog Dashboard.
