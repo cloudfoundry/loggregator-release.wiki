@@ -53,19 +53,10 @@ Topics to expand:**
 Metron uses etcd for service discovery to find the Doppler cluster. If metron is unable to read from etcd OR if the Dopplers are not able to properly advertise themselves via etcd, then metron will panic.
 
 ```bash
-# SSH onto one of the etcd machines in your CF deployment
-bosh ssh etcd_z1/0
-# Go to the etcd packages directory
-cd /var/vcap/packages/etcd/
-# Check the cluster health
-./etcdctl cluster-health
-```
-
-**UPDATE:**
-For each etcd node run the following curl command,
-```
+# Run the following curl for each etcd node
 curl -vvv http://<etcd server>:4001/v2/stats/leader
 ```
+
 Make sure that there is only one leader for all the nodes. Unfortunately, we've come across a scenario where the `etcdctl` tool will state that the cluster is healthy but it could be in a state where there are multiple leaders. This could be caused due to a network partition.
 
 The fastest way to resolve this issue is by restarting each etcd node one at a time so that the cluster can achieve quorum.
