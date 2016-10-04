@@ -60,6 +60,14 @@ cd /var/vcap/packages/etcd/
 # Check the cluster health
 ./etcdctl cluster-health
 ```
+
+**UPDATE:**
+For each etcd node run the following curl command,
+```
+curl -vvv http://<etcd server>:4001/v2/stats/leader
+```
+Make sure that there is only one leader for all the nodes. Unfortunately, we've come across a scenario where the `etcdctl` tool will state that the cluster is healthy but it could be in a state where there are multiple leaders. This could be caused due to a network partition 
+
 The fastest way to resolve this issue is by restarting each etcd node one at a time so that the cluster can achieve quorum.
 
 Once the etcd cluster is restarted and restored, the dopplers and metrons will need to be restarted as well to ensure they are properly communicating with the etcd cluster.
