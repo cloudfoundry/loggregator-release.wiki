@@ -31,10 +31,10 @@ Topics to expand:**
   - `lsof -c trafficco`
   ...
 - Pprof
-  - Add SHA or release version from when this feature will be provided
-  - `curl http://<IP>:{6060|6061}/debug/pprof/`
-  - `go tool pprof http://<IP>:{6060|6061}/debug/pprof/heap`
+  - `curl http://<IP>:{Component Pprof Port}/debug/pprof/`
+  - `go tool pprof http://<IP>:{Component Pprof Port}/debug/pprof/heap`
   - Memory Dump, Goroutine dump, CPU profile.
+  - Component Pprof Port defaults to 6060 for Traffic Controller and Doppler or 6061 for Metron.
 - Goroutine dump
   - SIGUSR1 signal to process
 - `--debug` flag to the process
