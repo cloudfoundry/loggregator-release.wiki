@@ -22,6 +22,10 @@ Loggregator is a complex subcomponent of Cloud Foundry with many components on i
 
 **Rough thoughts/ideas for further expansion.
 Topics to expand:**
+- Manual Smoke Test
+  - `cf login` with cf-lambs@pivotallabs.com account
+  - `curl mylogspinner.cfapps.io`
+  - See logs come out from `cf logs mylogspinner`
 - Datadog 
   - visualize metrics
   - Datadog Firehose Nozzle
