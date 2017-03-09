@@ -200,6 +200,9 @@ required. You should discover this by having a failing test with
 `go test -race`. Don't just slap mutexes around everything. This just adds
 bloat to the spy and signals to the reader that these mutexes are required.
 
+If you need to add a method on the spy that only tests will call it should be
+lowercase to indicate that it isn't called by the code under test.
+
 Another thing to note, if the spy is primarily implementing a single method
 it seems overly obsessive to prefix everything with the method name. Something
 like `spyReader.called` reads better to me than `spyReader.readCalled`.
