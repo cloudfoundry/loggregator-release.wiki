@@ -6,11 +6,11 @@ certain way. Tricks like closing a channel to get the mock to return the zero
 value or using `reflect.Select` to pull a single value off of multiple mocks
 are hostile to newcomers. Would we expect an open source contributor to
 understand these tricks just to write a test? Are we just trying to be clever
-and sacraficing test readability?
+and sacrificing test readability?
 
-We have experimented with a few different ideas of how to implement these spys.
-As we discover good ideas in writing these "spys" my hope is to use this wiki
-page to document them.
+We have experimented with a few different ideas of how to implement these spies.
+As we discover good ideas in writing spies my hope is to use this wiki page to
+document them.
 
 ## A Toy Example
 
@@ -60,7 +60,7 @@ func TestItDoesSomething(t *testing.T) {
 
 This is our basic spy. Simple, right!
 
-Embeding the interface into the struct allows our test double to comply with
+Embedding the interface into the struct allows our test double to comply with
 the interface but not implement any of the methods. If methods are not being
 called by the code under test they should not be implemented on the double.
 The requirements of the tests should drive out the capabilities of your spy
@@ -69,9 +69,9 @@ not the other way around.
 Why make the spy uppercase? Well, this is subjective but I think it reads
 better. If we name a type say `spyReader` it might collide with
 instances of that type that might also be called `spyReader`. That is
-confusing. Besids, test packages can not export anything so why not?
+confusing. Besides, test packages can not export anything so why not?
 
-Our basic spy will panic as Read is not implemneted on the Spy, lets do that:
+Our basic spy will panic as Read is not implemented on the Spy, lets do that:
 
 ```go
 type SpyReadReporter struct {
@@ -194,7 +194,7 @@ func Do(r ReadReporterer) {
 }
 ```
 
-You might have noticed I did not add any syncronization to the spy. If you are
+You might have noticed I did not add any synchronization to the spy. If you are
 spawning goroutines you should add synchronization, but only where it is
 required. You should discover this by having a failing test with
 `go test -race`. Don't just slap mutexes around everything. This just adds
