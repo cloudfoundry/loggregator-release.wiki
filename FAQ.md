@@ -38,7 +38,7 @@ Topics to expand:**
   - `curl http://localhost:{Component Pprof Port}/debug/pprof/`
   - `go tool pprof http://localhost:{Component Pprof Port}/debug/pprof/heap`
   - Memory Dump, Goroutine dump, CPU profile.
-  - Component Pprof Port defaults to 6060 for Traffic Controller and Doppler or 6061 for Metron.
+  - Component pprof Port is configured to 0, which will generate a random port. In order to determine, the pprof port, run `lsof -c doppler | grep LISTEN`.
 - Goroutine dump
   - SIGUSR1 signal to process
 - `--debug` flag to the process
