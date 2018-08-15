@@ -14,7 +14,6 @@ This FAQ will try and consolidate some helpful troubleshooting steps to acknowle
 - [What do the Doppler properties mean?](https://github.com/cloudfoundry/loggregator/wiki/Loggregator-Component-Properties#q-what-do-the-doppler-properties-mean)
 - [What do the Metron properties mean?](https://github.com/cloudfoundry/loggregator/wiki/Loggregator-Component-Properties#q-what-do-the-metron-properties-mean)
 - [What do the Traffic Controller properties mean?](https://github.com/cloudfoundry/loggregator/wiki/Loggregator-Component-Properties#q-what-do-the-traffic-controller-properties-mean)
-- [Why is the DEA Logging Agent run as root?](#q-why-is-the-dea-logging-agent-run-as-root)
 - [Why do I get this _can't forward message: loggregator client pool is empty_ error?](#q-why-do-i-get-this-cant-forward-message-loggregator-client-pool-is-empty-error)
 
 ### Q: How can I debug my Loggregator components?
@@ -119,11 +118,6 @@ By default this is `false`. This is not a config property but rather a flag pass
 Setting this property will make the `logAccessAuthorizer` and the `adminAuthorizer` always allow access to the app logs and firehose.
 
 This feature was originally created so that Loggregator could be used in [Lattice](http://lattice.cf/).
-
-[Back to Top](#questions)
-
-### Q: Why is the DEA Logging Agent run as root?
-DEA Logging Agent runs as root because it needs to read the stdout and stderr unix sockets created for the jailed container application by warden.
 
 [Back to Top](#questions)
 
